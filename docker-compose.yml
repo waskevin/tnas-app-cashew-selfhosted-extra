@@ -1,0 +1,18 @@
+services:
+  app:
+    image: ghcr.io/vfyuj/cashew-selfhosted:1.4.3
+    ports:
+      - "8080"
+    volumes:
+      - cashew-selfhosted-data:/data
+    environment:
+      PORT: "8080"
+      DATA_DIR: /data
+      TZ: ${TZ:-Asia/Shanghai}
+      LOG_REQUESTS: ${LOG_REQUESTS:-true}
+      TRUST_PROXY_HEADER: ${TRUST_PROXY_HEADER:-false}
+    mem_limit: 512m
+    restart: unless-stopped
+
+volumes:
+  cashew-selfhosted-data:
